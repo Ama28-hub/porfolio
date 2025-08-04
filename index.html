@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adou Ama – Portfolio</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Styles personnalisés -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="bg-white shadow-md fixed w-full z-10 text-gray-800">
+    <div class="container mx-auto flex justify-between items-center p-4">
+      <div class="text-xl font-bold">Adou Ama</div>
+      <button id="menu-btn" class="md:hidden focus:outline-none">
+        <!-- icône hamburger -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <ul id="menu" class="hidden md:flex space-x-6">
+        <li><a href="#about" data-i18n="nav.about" class="hover:text-blue-600"></a></li>
+        <li><a href="#skills" data-i18n="nav.skills" class="hover:text-blue-600"></a></li>
+        <li><a href="#experience" data-i18n="nav.experience" class="hover:text-blue-600"></a></li>
+        <li><a href="#education" data-i18n="nav.education" class="hover:text-blue-600"></a></li>
+        <li><a href="#technologies" data-i18n="nav.technologies" class="hover:text-blue-600"></a></li>
+        <li><a href="#contact" data-i18n="nav.contact" class="hover:text-blue-600"></a></li>
+      </ul>
+
+      <!-- Sélecteur de langue -->
+      <div class="relative inline-block text-left">
+        <button id="lang-btn" class="inline-flex justify-center px-4 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium hover:bg-gray-50 focus:outline-none">
+          <span id="lang-current">FR</span>
+          <svg class="-mr-1 ml-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.939l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div id="lang-menu" class="origin-top-right absolute right-0 mt-2 w-28 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden">
+          <div class="py-1">
+            <button class="block px-4 py-2 text-sm w-full text-left lang-select" data-lang="fr">Français</button>
+            <button class="block px-4 py-2 text-sm w-full text-left lang-select" data-lang="en">English</button>
+            <button class="block px-4 py-2 text-sm w-full text-left lang-select" data-lang="nl">Nederlands</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="h-screen flex items-center justify-center bg-gradient-to-r from-blue-400 to-indigo-600 text-white pt-16">
+    <div class="text-center px-4">
+      <h1 class="text-5xl font-extrabold mb-4">Adou Ama</h1>
+      <p data-i18n="hero.subtitle" class="text-xl"></p>
+    </div>
+  </header>
+
+  <main class="container mx-auto py-16 space-y-20 px-4">
+    <!-- À propos -->
+    <section id="about">
+      <h2 data-i18n="section.about.title" class="text-3xl font-semibold mb-4"></h2>
+      <p data-i18n="section.about.content" class="max-w-2xl"></p>
+    </section>
+
+    <!-- Compétences générales -->
+    <section id="skills">
+      <h2 data-i18n="section.skills.title" class="text-3xl font-semibold mb-8"></h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-2xl shadow group">
+          <h3 data-i18n="skill.programming" class="font-bold mb-2"></h3>
+          <!-- Progress bar -->
+          <div class="w-full bg-gray-200 rounded-full h-2.5 relative">
+            <div class="bg-blue-600 h-2.5 rounded-full w-4/5"></div>
+            <span class="absolute right-0 -top-6 text-sm bg-white px-1 py-0.5 rounded shadow opacity-0 group-hover:opacity-100 transition-opacity">80%</span>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow group">
+          <h3 data-i18n="skill.database" class="font-bold mb-2"></h3>
+          <div class="w-full bg-gray-200 rounded-full h-2.5 relative">
+            <div class="bg-blue-600 h-2.5 rounded-full w-4/5"></div>
+            <span class="absolute right-0 -top-6 text-sm bg-white px-1 py-0.5 rounded shadow opacity-0 group-hover:opacity-100 transition-opacity">80%</span>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow group">
+          <h3 data-i18n="skill.analysis" class="font-bold mb-2"></h3>
+          <div class="w-full bg-gray-200 rounded-full h-2.5 relative">
+            <div class="bg-blue-600 h-2.5 rounded-full w-3/4"></div>
+            <span class="absolute right-0 -top-6 text-sm bg-white px-1 py-0.5 rounded shadow opacity-0 group-hover:opacity-100 transition-opacity">75%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technologies & Outils -->
+    <section id="technologies" class="py-16 bg-gradient-to-r from-blue-400 to-indigo-600">
+      <h2 data-i18n="section.technologies.title" class="text-3xl font-semibold mb-8 text-center text-white"></h2>
+      <div class="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Web -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+          <h3 class="font-bold mb-4 text-gray-800">Web</h3>
+          <div class="space-y-6">
+            <div class="progress-container" style="--value:75%">
+              <div class="flex justify-between mb-1 text-gray-800"><span>HTML / CSS / JS</span><span>75%</span></div>
+              <div class="bg-gray-200 rounded-full h-2.5 overflow-hidden">
+                <div class="bg-blue-600 h-2.5 progress-bar"></div>
+              </div>
+            </div>
+            <div class="progress-container" style="--value:60%">
+              <div class="flex justify-between mb-1 text-gray-800"><span>PHP</span><span>60%</span></div>
+              <div class="bg-gray-200 rounded-full h-2.5 overflow-hidden">
+                <div class="bg-blue-600 h-2.5 progress-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Base de données -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+          <h3 class="font-bold mb-4 text-gray-800">Base de données</h3>
+          <div class="space-y-6">
+            <div class="progress-container" style="--value:80%">
+              <div class="flex justify-between mb-1 text-gray-800"><span>MySQL</span><span>80%</span></div>
+              <div class="bg-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-600 h-2.5 progress-bar"></div></div>
+            </div>
+          </div>
+        </div>
+        <!-- Programmation -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+          <h3 class="font-bold mb-4 text-gray-800">Programmation</h3>
+          <div class="space-y-6">
+            <div class="progress-container" style="--value:85%">
+              <div class="flex justify-between mb-1 text-gray-800"><span>Python</span><span>85%</span></div>
+              <div class="bg-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-600 h-2.5 progress-bar"></div></div>
+            </div>
+            <div class="progress-container" style="--value:75%">
+              <div class="flex justify-between mb-1 text-gray-800"><span>Java</span><span>75%</span></div>
+              <div class="bg-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-600 h-2.5 progress-bar"></div></div>
+            </div>
+          </div>
+        </div>
+        <!-- Autres -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+          <h3 class="font-bold mb-4 text-gray-800">Autres</h3>
+          <div class="space-y-6">
+            <div class="progress-container" style="--value:80%"><div class="flex justify-between mb-1 text-gray-800"><span>Git</span><span>80%</span></div><div class="bg-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-600 h-2.5 progress-bar"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Expériences -->
+    <section id="experience">
+        <h2 data-i18n="section.experience.title"
+            class="text-3xl font-semibold mb-8">
+        Expériences Professionnelles
+        </h2>
+        <div class="space-y-8">
+        <div class="bg-white rounded-2xl shadow p-6">
+            <h3 data-i18n="exp1.title"
+                class="text-2xl font-bold mb-2">
+            Assistante de rédaction | Université Virtuelle de Côte d’Ivoire
+            </h3>
+            <p data-i18n="exp1.date"
+            class="text-sm text-gray-600 mb-1">
+            2019 – 2021
+            </p>
+            <p data-i18n="exp1.desc">
+            Rédaction et relecture de contenus, gestion de la communication interne et externe.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow p-6">
+            <h3 data-i18n="exp3.title"
+                class="text-2xl font-bold mb-2">
+            Employée Polyvalente | Autogrill Brussels Airport Zaventem
+            </h3>
+            <p data-i18n="exp3.date"
+            class="text-sm text-gray-600 mb-1">
+            2024
+            </p>
+            <p data-i18n="exp3.desc">
+            Service client, gestion de la caisse, adaptabilité.
+            </p>
+        </div>
+        </div>
+    </section>
+
+    <!-- Expériences -->
+    <section id="experience">
+      <h2 data-i18n="section.experience.title" class="text-3xl font-semibold mb-8"></h2>
+      <div class="space-y-8">
+        <div class="bg-white rounded-2xl shadow p-6">
+          <h3 data-i18n="exp1.title" class="text-2xl font-bold mb-2"></h3>
+          <p data-i18n="exp1.date" class="text-sm text-gray-600 mb-1"></p>
+          <p data-i18n="exp1.desc"></p>
+        </div>
+        <div class="bg-white rounded-2xl shadow p-6">
+          <h3 data-i18n="exp3.title" class="text-2xl font-bold mb-2"></h3>
+          <p data-i18n="exp3.date" class="text-sm text-gray-600 mb-1"></p>
+          <p data-i18n="exp3.desc"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formation -->
+    <section id="education">
+      <h2 data-i18n="section.education.title" class="text-3xl font-semibold mb-8"></h2>
+      <ul class="list-disc list-inside space-y-2">
+        <li data-i18n="edu1"></li>
+        <li data-i18n="edu2"></li>
+      </ul>
+    </section>
+
+    <!-- Projets personnels -->
+    <section id="projects" class="py-16 bg-gray-100">
+      <h2 data-i18n="section.projects.title" class="text-3xl font-semibold text-center mb-8"></h2>
+		  <div id="content-personal" class="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+			<!-- Projet POO -->
+			<div class="project-card w-full h-80">
+			<div class="card-inner w-full h-full">
+				<div class="card-front w-full h-full">
+				<img src="images/img_POO.png" alt="Gestion de Commandes - POO" class="w-full h-full object-cover">
+				</div>
+				<div class="card-back w-full h-full bg-white p-6 flex flex-col justify-center">
+				<h3 class="text-xl font-semibold mb-2 text-gray-800">Gestion de Commandes (POO)</h3>
+				<p class="text-gray-600">Système complet de gestion de commandes en POO, avec création, modification et suppression de commandes clients et fournisseurs, persistance des données et facturation.</p>
+				</div>
+			</div>
+			</div>
+			<!-- Projet SGBD -->
+			<div class="project-card w-full h-80">
+			<div class="card-inner w-full h-full">
+				<div class="card-front w-full h-full">
+				<img src="images/img_SGBD.png" alt="Music House - SGBD" class="w-full h-full object-cover">
+				</div>
+				<div class="card-back w-full h-full bg-white p-6 flex flex-col justify-center">
+				<h3 class="text-xl font-semibold mb-2 text-gray-800">Music House (SGBD)</h3>
+				<p class="text-gray-600">Application client-serveur pour la gestion des commandes d’instruments de musique</p>
+				</div>
+			</div>
+			</div>
+		</div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 data-i18n="section.contact.title" class="text-3xl font-semibold mb-4"></h2>
+      <p data-i18n="contact.email" class="mb-2"></p>
+      <p data-i18n="contact.phone" class="mb-2"></p>
+      <p data-i18n="contact.address" class="mb-2"></p>
+      <a href="assets/cv/CV.pdf" download class="inline-block px-6 py-3 bg-blue-600 text-white rounded-2xl shadow hover:bg-blue-700 transition mt-4" data-i18n="contact.download"></a>
+    </section>
+
+  </main>
+
+  <footer class="bg-white py-6 text-center shadow-inner">
+    <p>&copy; 2025 Adou Ama. Tous droits réservés.</p>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
